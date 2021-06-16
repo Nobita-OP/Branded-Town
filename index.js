@@ -34,7 +34,7 @@ console.log(table.toString());
 client.on('ready', () => {
     console.log(`${client.user.tag} is online now`)
     client.user.setPresence({
-        activity: { name: 'discord.gg/brndop | b.help', type: 'WATCHING'},
+        activity: { name: 'discord.gg/brndop | b.help', type: 'LISTENING'},
         status: 'dnd'
     })
 })
