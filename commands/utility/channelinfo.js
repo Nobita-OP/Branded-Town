@@ -17,5 +17,6 @@ module.exports = {
         .addField('Type', channel.type)
         .addField('Position', channel.position)
         .addField('Hidden`?`', channel.viewable)
+        message.channel.send(embed)
     }
 }
