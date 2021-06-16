@@ -1,0 +1,6 @@
+{
+    "success" : "YELLOW",
+    "error" : "#RED",
+    "blue" : "#YELLOW",
+    "boom" : "#YELLOW"
+}
