@@ -10,11 +10,11 @@ module.exports = {
      * @param {String[]} args 
      */
     run: async(client, message, args) => {
-        if(!message.member.hasPermission('MANAGE_MESSAGES')) return message.reply('You do not have permission to use this command');
+        if(!message.member.hasPermission('MANAGE_GUILD')) return message.reply('You do not have permission to use this command');
 
         let mention;
 
-        if(!args.length) return message.channel.send('> Usage: y!announce <#channel> <message> <-ping ?>');
+        if(!args.length) return message.channel.send('> Usage: b.announce <#channel> <message> <-ping ?>');
 
         const channel = message.mentions.channels.first();
         if(!channel) return message.reply('Please specify a channel!');
