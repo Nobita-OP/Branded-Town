@@ -1,35 +1,21 @@
 const { Collection, Discord, Client } = require('discord.js')
 const fs = require('fs')
-const client = new Client();
+const client = new Client({
+    partials: ['CHANNEL', 'GUILD_MEMBER', 'MESSAGE', 'REACTION']
+});
+const WOKCommands = require('wokcommands')
 client.commands = new Collection();
 client.aliases = new Collection()
 client.queue = new Map()
-const { readdirSync } = require('fs');
+const mongoose = require('mongoose')
+const mongoToken = 'mongodb+srv://Lonely:varun917@cluster0.lqkzx.mongodb.net/test'
 
-const ascii = require('ascii-table');
-const table = new ascii('Commands');
-table.setHeading('Command', 'Load status');
-readdirSync('./commands/').forEach(dir => {
+mongoose.connect(mongoToken, {
+    useUnifiedTopology: false,
+    useNewUrlParser: false
+}).then(console.log('Connected to mongo'))
 
-    const commands = readdirSync(`./commands/${dir}/`).filter(file => file.endsWith('.js'));
-
-    for (const file of commands) {
-        const pull = require(`./commands/${dir}/${file}`);
-
-        if (pull.name) {
-            client.commands.set(pull.name, pull);
-            table.addRow(file, '✅');
-        }
-        else {
-            table.addRow(file, '❌  -> missing a help.name, or help.name is not a string.');
-            continue;
-        }
-
-        if (pull.aliases && Array.isArray(pull.aliases)) pull.aliases.forEach(alias => client.aliases.set(alias, pull.name));
-    }
-});
-
-console.log(table.toString());
+require('./handlers/command')(client)
 
 client.on('ready', () => {
     console.log(`${client.user.tag} is online now`)
@@ -38,6 +24,8 @@ client.on('ready', () => {
         status: 'dnd'
     })
 })
+
+
 
 client.on('message', async (message) => {
     let prefix = 'b.'
