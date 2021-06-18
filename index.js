@@ -56,4 +56,4 @@ client.on('message', async (message) => {
 })
 
 
-client.login('ODU0MjQ4MjYwMjM5MjI4OTM4.YMhKsA.37gnP7hqsiRwCcbztTesOF2-v3A')
+client.login(process.env.token)
