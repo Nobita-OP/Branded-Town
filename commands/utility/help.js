@@ -26,11 +26,11 @@ module.exports = {
       return message.channel.send(embed);
     } else {
       const commands = await client.commands;
-
+      const p = await client.prefix(message)
       let emx = new MessageEmbed()
         .setColor("BLACK")
         .setFooter(client.user.username, client.user.displayAvatarURL())
-        .setDescription('For Command Help use  `a!help <command>` ')
+        .setDescription(`For Command Help use  \`${p}help <command>\` `)
         .setTitle("Command Menu")
         .setThumbnail(client.user.displayAvatarURL());
 
@@ -42,7 +42,6 @@ module.exports = {
         if (!com[category]) {
           com[category] = [];
         }
-        if (category === 'owner') return;
         com[category].push(name);
       }
 

@@ -7,13 +7,13 @@ client.commands = new Collection();
 client.aliases = new Collection()
 client.queue = new Map()
 const mongoose = require('mongoose')
-const mongoToken = 'mongodb+srv://Lonely:varun917@cluster0.lqkzx.mongodb.net/test'
+const mongoToken = 'mongodb+srv://nobita:varun917@anteena.frigl.mongodb.net/test'
 
 const PrefixSchema = require('./models/prefixSchema')
 
 mongoose.connect(mongoToken, {
     useUnifiedTopology: false,
-    useNewUrlParser: false
+    useNewUrlParser: true
 }).then(console.log('Connected to mongo'))
 
 require('./handlers/command')(client)
@@ -23,17 +23,6 @@ client.on('ready', () => {
     client.user.setPresence({
         activity: { name: '%help', type: 'LISTENING'},
         status: 'dnd'
-    })
-})
-
-
-
-const welcomeSchema = require('./models/welcomeMessage')
-client.on('guildMemberAdd', async (member) => {
-    welcomeSchema.findOne({ Guild: member.guild.id }, async (e, data) => {
-        if (!data) return;
-        const channel = client.channels.cache.get(data.Channel)
-        channel.send(`Welcome <@${member.user.id}>` + data.Message)  
     })
 })
 
@@ -49,7 +38,7 @@ client.prefix = async function(message) {
     return custom;
 }
 client.on('message', async (message) => {
-    const prefix = client.prefix;
+    const prefix = await client.prefix(message);
     if (message.author.bot) return;
     if (!message.guild) return;
     if (!message.content.startsWith(prefix)) return;
