@@ -30,7 +30,7 @@ module.exports = {
       let emx = new MessageEmbed()
         .setColor("BLACK")
         .setFooter(client.user.username, client.user.displayAvatarURL())
-        .setDescription('For Command Help use  `<help <command>` ')
+        .setDescription('For Command Help use  `a!help <command>` ')
         .setTitle("Command Menu")
         .setThumbnail(client.user.displayAvatarURL());
 
@@ -42,6 +42,7 @@ module.exports = {
         if (!com[category]) {
           com[category] = [];
         }
+        if (category === 'owner') return;
         com[category].push(name);
       }
 
