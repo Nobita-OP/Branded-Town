@@ -35,7 +35,7 @@ client.on('ready', () => {
 //-----------------------------------------------------------
 
 client.on('message', async (message) => {
-    let prefix = 'a!'
+    let prefix = '%'
     if (message.author.bot) return;
     if (!message.guild) return;
     if (!message.content.startsWith(prefix)) return;
