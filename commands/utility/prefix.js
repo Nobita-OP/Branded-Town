@@ -1,5 +1,5 @@
 const { Message, Client, MessageEmbed } = require('discord.js')
-const Schema = require('../../models/prefixSchema')
+const prefixSchema = require('../../models/prefixSchema')
 module.exports = {
     name: 'prefix',
     category: 'utility',
@@ -9,31 +9,28 @@ module.exports = {
      * @param {Client}  client
      * @param {String[]} args 
      */
-     run: async (client, message, args) => {
-        if (!message.member.hasPermission('ADMINISTRATOR')) return message.reply('You can\'t use this command')
-
-        const res = await args.join(' ')
-        if (!res) return message.reply('Provide a prefix to set')
-
-        Schema.findOne({ Guild: message.guild.id }, async (err, data) => {
+     run : async(client, message, args) => {
+         if (!message.member.hasPermission('ADMINISTRATOR')) return message.reply('You don\'t have enough perms to use this command')
+        const res = await args.join(" ")
+        if(!res) return message.channel.send('Please specify a prefix to change to.')
+        prefixSchema.findOne({ Guild : message.guild.id }, async(err, data) => {
             if(err) throw err;
-            if (data) {
-                Schema.findOneAndDelete({ Guild: message.guild.id })
-                data = new Schema({
-                    Guild: message.guild.id,
-                    Prefix: res
+            if(data) {
+                prefixSchema.findOneAndDelete({ Guild : message.guild.id })
+                data = new prefixSchema({
+                    Guild : message.guild.id,
+                    Prefix : res
                 })
                 data.save()
-                message.channel.send(`Prefix Set To ${res}`)
+                message.channel.send(`Your prefix has been updated to **${res}**`)
             } else {
-                data = new Schema({
-                    Guild: message.guild.id,
-                    Prefix: res
+                data = new prefixSchema({
+                    Guild : message.guild.id,
+                    Prefix : res
                 })
                 data.save()
-                message.channel.send(`Prefix Set To ${res}`)
+                message.channel.send(`Custom prefix in this server is now set to **${res}**`)
             }
         })
-
     }
 }

@@ -13,7 +13,7 @@ const PrefixSchema = require('./models/prefixSchema')
 
 mongoose.connect(mongoToken, {
     useUnifiedTopology: false,
-    useNewUrlParser: true
+    useNewUrlParser: false
 }).then(console.log('Connected to mongo'))
 
 require('./handlers/command')(client)
