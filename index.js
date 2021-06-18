@@ -27,7 +27,7 @@ require('./handlers/command')(client)
 client.on('ready', () => {
     console.log(`${client.user.tag} is online now`)
     client.user.setPresence({
-        activity: { name: 'a!help', type: 'LISTENING'},
+        activity: { name: '%help', type: 'LISTENING'},
         status: 'dnd'
     })
 })
@@ -35,7 +35,7 @@ client.on('ready', () => {
 //-----------------------------------------------------------
 
 client.on('message', async (message) => {
-    let prefix = 'a!'
+    let prefix = '%'
     if (message.author.bot) return;
     if (!message.guild) return;
     if (!message.content.startsWith(prefix)) return;
