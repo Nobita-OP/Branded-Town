@@ -3,11 +3,9 @@ const fs = require('fs')
 const client = new Client({
     partials: ['CHANNEL', 'GUILD_MEMBER', 'MESSAGE', 'REACTION']
 });
-const WOKCommands = require('wokcommands')
 client.commands = new Collection();
 client.aliases = new Collection()
 client.queue = new Map()
-const pref = require('./config.json')
 const mongoose = require('mongoose')
 const mongoToken = 'mongodb+srv://Lonely:varun917@cluster0.lqkzx.mongodb.net/test'
 
