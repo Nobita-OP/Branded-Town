@@ -7,6 +7,7 @@ const WOKCommands = require('wokcommands')
 client.commands = new Collection();
 client.aliases = new Collection()
 client.queue = new Map()
+const pref = require('./config.json')
 const mongoose = require('mongoose')
 const mongoToken = 'mongodb+srv://Lonely:varun917@cluster0.lqkzx.mongodb.net/test'
 
@@ -32,9 +33,9 @@ client.on('ready', () => {
 })
 
 //-----------------------------------------------------------
-client.prefix = 'A!' || 'a!'
+
 client.on('message', async (message) => {
-    let prefix = client.prefix
+    let prefix = pref
     if (message.author.bot) return;
     if (!message.guild) return;
     if (!message.content.startsWith(prefix)) return;
