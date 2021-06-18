@@ -9,16 +9,12 @@ client.queue = new Map()
 const mongoose = require('mongoose')
 const mongoToken = 'mongodb+srv://Lonely:varun917@cluster0.lqkzx.mongodb.net/test'
 
-
-//-----------------------------------------------------------
-
+const PrefixSchema = require('./models/prefixSchema')
 
 mongoose.connect(mongoToken, {
     useUnifiedTopology: false,
     useNewUrlParser: false
 }).then(console.log('Connected to mongo'))
-
-//-----------------------------------------------------------
 
 require('./handlers/command')(client)
 
@@ -41,21 +37,19 @@ client.on('guildMemberAdd', async (member) => {
     })
 })
 
-//-----------------------------------------------------------
+client.prefix = async function(message) {
+    let custom;
 
-const PrefixSchema = require('./models/prefixSchema')
-client.on('message', async (message) => {
-    const prefix = async function(message) {
-        let custom;
-
-        const data = await PrefixSchema.findOne({ Guild: message.guild.id })
-        if (data) {
-            custom = data.Prefix
-        } else {
-            custom = '%'
-        }
-        return custom;
+    const data = await PrefixSchema.findOne({ Guild: message.guild.id })
+    if (data) {
+        custom = data.Prefix
+    } else {
+        custom = '%'
     }
+    return custom;
+}
+client.on('message', async (message) => {
+    const prefix = client.prefix;
     if (message.author.bot) return;
     if (!message.guild) return;
     if (!message.content.startsWith(prefix)) return;
