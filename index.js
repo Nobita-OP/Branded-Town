@@ -30,10 +30,32 @@ client.on('ready', () => {
     })
 })
 
+
+
+const welcomeSchema = require('./models/welcomeMessage')
+client.on('guildMemberAdd', async (member) => {
+    welcomeSchema.findOne({ Guild: member.guild.id }, async (e, data) => {
+        if (!data) return;
+        const channel = client.channels.cache.get(data.Channel)
+        channel.send(`Welcome <@${member.user.id}>` + data.Message)  
+    })
+})
+
 //-----------------------------------------------------------
 
+const PrefixSchema = require('./models/prefixSchema')
 client.on('message', async (message) => {
-    let prefix = '%'
+    const prefix = async function(message) {
+        let custom;
+
+        const data = await PrefixSchema.findOne({ Guild: message.guild.id })
+        if (data) {
+            custom = data.Prefix
+        } else {
+            custom = '%'
+        }
+        return custom;
+    }
     if (message.author.bot) return;
     if (!message.guild) return;
     if (!message.content.startsWith(prefix)) return;
@@ -48,15 +70,6 @@ client.on('message', async (message) => {
     if (!command) command = client.commands.get(client.aliases.get(cmd));
     if (command) 
       command.run(client, message, args);
-})
-
-const welcomeSchema = require('./models/welcomeMessage')
-client.on('guildMemberAdd', async (member) => {
-    welcomeSchema.findOne({ Guild: member.guild.id }, async (e, data) => {
-        if (!data) return;
-        const channel = client.channels.cache.get(data.Channel)
-        channel.send(`Welcome <@${member.user.id}>` + data.Message)  
-    })
 })
 
 
