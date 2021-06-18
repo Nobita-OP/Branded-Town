@@ -26,13 +26,13 @@ require('./handlers/command')(client)
 client.on('ready', () => {
     console.log(`${client.user.tag} is online now`)
     client.user.setPresence({
-        activity: { name: 'discord.gg/brndop | b.help', type: 'LISTENING'},
+        activity: { name: 'a!help', type: 'LISTENING'},
         status: 'dnd'
     })
 })
 
 //-----------------------------------------------------------
-client.prefix = ['A!', 'a!']
+client.prefix = 'A!' || 'a!'
 client.on('message', async (message) => {
     let prefix = client.prefix
     if (message.author.bot) return;
