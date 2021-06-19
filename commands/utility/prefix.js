@@ -21,7 +21,7 @@ module.exports = {
                     Guild : message.guild.id,
                     Prefix : res
                 })
-                data.save()
+                data.delete();
                 message.channel.send(`Your prefix has been updated to **${res}**`)
             } else {
                 data = new prefixSchema({
