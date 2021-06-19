@@ -18,7 +18,7 @@ module.exports = {
 
 
 
-    if (!message.guild.me.hasPermission("CONNECT")) {
+    if (!message.guild.me.permissions.has("CONNECT")) {
       message.channel.send({
         embed: {
           color: color.error,
@@ -26,7 +26,7 @@ module.exports = {
         }
       })
     }
-    if (!message.guild.me.hasPermission("SPEAK")) {
+    if (!message.guild.me.permissions.has("SPEAK")) {
       message.channel.send({
         embed: {
           color: color.error,

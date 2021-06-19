@@ -13,19 +13,19 @@ module.exports = {
         const msg = message;
         let role = message.mentions.roles.first() || message.guild.roles.cache.get(args[1])
         let user = message.mentions.users.first() || message.guild.members.cache.get(args[0])
-        if (message.guild.me.hasPermission('MANAGE_ROLES')) {
+        if (!message.guild.me.permissions.has('MANAGE_ROLES')) {
             return msg.reply('Uh, i don\'t have Manage Roles Permissions')
         }
-        if (message.member.hasPermission('MANAGE_ROLES')) {
+        if (!message.member.permissions.has('MANAGE_ROLES')) {
             return msg.reply('Uh, you don\'t have Manage Roles Permissions')
         }
 
 
-        if (message.guild.me.roles.highest.position <= role.position) {
+        if (!message.guild.me.roles.highest.position <= role.position) {
             return msg.reply('My role isn\'t Higher Enough To Assign This Role')
         }
 
-        if (msg.member.roles.highest.position <= role.position) {
+        if (!msg.member.roles.highest.position <= role.position) {
             return msg.reply('Your role isn\'t Higher Enough To Assign This Role')
         }
 

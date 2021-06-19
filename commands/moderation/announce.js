@@ -10,7 +10,7 @@ module.exports = {
      * @param {String[]} args 
      */
     run: async(client, message, args) => {
-        if(!message.member.hasPermission('MANAGE_GUILD')) return message.reply('You do not have permission to use this command');
+        if(!message.member.permissions.has('MANAGE_GUILD')) return message.reply('You do not have permission to use this command');
 
         let mention;
 

@@ -10,10 +10,10 @@ module.exports = {
      */
     run: async (client, message, args) => {
         let channel = message.channel || message.mentions.channels.first()
-        if (!message.guild.me.hasPermission('MANAGE_CHANNELS')) {
+        if (!message.guild.me.permissions.has('MANAGE_CHANNELS')) {
             return message.channel.send('uh, i don\'t have Manage Channels permisiions to use this command')
         }
-        if (!message.member.hasPermission('MANAGE_CHANNELS')) {
+        if (!message.member.permissions.has('MANAGE_CHANNELS')) {
             return message.channel.send('uh, You don\'t have Manage Channels permisiions to use this command')
         }
 

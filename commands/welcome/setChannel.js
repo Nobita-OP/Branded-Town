@@ -11,7 +11,7 @@ module.exports = {
      * @param {String[]} args 
      */
     run: async (client, message, args) => {
-        if (!message.member.hasPermission('ADMINISTRATOR')) return message.reply('You Don\t have Enough perms to use this command')
+        if (!message.member.permissions.has('ADMINISTRATOR')) return message.reply('You Don\t have Enough perms to use this command')
 
         const channel = message.mentions.channels.first();
         if (!channel) return message.reply('Please Mention A Channel')

@@ -37,6 +37,16 @@ client.prefix = async function(message) {
     }
     return custom;
 }
+
+const welcomeSchema = require('./models/welcomeMessage')
+ client.on('guildMemberAdd', async (member) => {
+     welcomeSchema.findOne({ Guild: member.guild.id }, async (e, data) => {
+         if (!data) return;
+         const channel = client.channels.cache.get(data.Channel)
+         channel.send(`<@${member.user.id}>` + data.Message)  
+    })
+})
+
 client.on('message', async (message) => {
     const prefix = await client.prefix(message);
     if (message.author.bot) return;

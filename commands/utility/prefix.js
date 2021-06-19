@@ -10,7 +10,7 @@ module.exports = {
      * @param {String[]} args 
      */
      run : async(client, message, args) => {
-         if (!message.member.hasPermission('ADMINISTRATOR')) return message.reply('You don\'t have enough perms to use this command')
+         if (!message.member.permissions.has('ADMINISTRATOR')) return message.reply('You don\'t have enough perms to use this command')
         const res = await args.join(" ")
         if(!res) return message.channel.send('Please specify a prefix to change to.')
         prefixSchema.findOne({ Guild : message.guild.id }, async(err, data) => {

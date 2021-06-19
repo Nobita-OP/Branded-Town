@@ -24,13 +24,13 @@ module.exports = {
 
           .setColor("#7489d1")
 
-          .addField("Role-", `\`role- <Role> <User(s)>\``, true)
+          .addField("Role-", `\`role- <Role> <User(s)>\``)
 
-          .addField("Role- all", `\`role- all <Role>\``, true)
+          .addField("Role- all", `\`role- all <Role>\``)
 
-          .addField("Role- bots", `\`role- bots <Role>\``, true)
+          .addField("Role- bots", `\`role- bots <Role>\``)
 
-          .addField("Role- humans", `\`role- humans <Role>\``, true)
+          .addField("Role- humans", `\`role- humans <Role>\``)
 
           .setTimestamp()
       );
